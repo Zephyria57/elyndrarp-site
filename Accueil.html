@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elyndra RP - Serveur FiveM Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A24D;
+            --orange: #E07A3F;
+            --dark: #0E0F13;
+            --blue-police: #1E3A5F;
+            --white: #EDEDED;
+            --grey: #2A2D34;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0E0F13, #1a1410, #0E0F13);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo img {
+            height: 60px;
+            filter: drop-shadow(0 0 10px rgba(201, 162, 77, 0.5));
+            transition: transform 0.3s;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .login-btn, .register-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .login-btn {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .login-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .register-btn {
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            color: #fff;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(201, 162, 77, 0.4);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(201, 162, 77, 0.15), rgba(224, 122, 63, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 162, 77, 0.3), transparent);
+            border-radius: 50%;
+            top: -300px;
+            right: -300px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(224, 122, 63, 0.2), transparent);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -200px;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        .hero-banner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--gold), var(--orange), var(--white), var(--orange), var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s, shimmer 3s linear infinite;
+            text-shadow: 0 0 30px rgba(201, 162, 77, 0.3);
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.9;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 162, 77, 0.6);
+        }
+
+        .cta-button-secondary {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .cta-button-secondary:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(90deg, var(--gold), var(--orange), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 162, 77, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(201, 162, 77, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        .story-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            line-height: 1.8;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .story-content h3 {
+            color: var(--gold);
+            margin: 2rem 0 1rem;
+            font-size: 1.8rem;
+        }
+
+        .story-content p, .story-content ul {
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+        }
+
+        .story-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .story-content ul li {
+            padding: 0.5rem 0;
+            transition: all 0.3s;
+        }
+
+        .story-content ul li::before {
+            content: '▸ ';
+            color: var(--gold);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .story-content ul li:hover {
+            padding-left: 1rem;
+            color: var(--gold);
+        }
+
+        .coins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .coin-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coin-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: url('img/elyndra-coin.png') no-repeat center;
+            background-size: contain;
+            opacity: 0.1;
+            z-index: 0;
+            transition: all 0.3s;
+        }
+
+        .coin-card:hover::before {
+            opacity: 0.2;
+            transform: translate(-50%, -50%) scale(1.2) rotate(15deg);
+        }
+
+        .coin-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .coin-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(201, 162, 77, 0.3);
+        }
+
+        .coin-amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .coin-price {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .coin-badge {
+            display: inline-block;
+            background: rgba(201, 162, 77, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-top: 0.5rem;
+        }
+
+        .vip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .vip-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-card::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: url('img/vip.png') no-repeat center;
+            background-size: contain;
+            opacity: 0.2;
+            z-index: 0;
+            transition: all 0.3s;
+        }
+
+        .vip-card:hover::after {
+            opacity: 0.4;
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .vip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+            z-index: 1;
+        }
+
+        .vip-card:hover::before {
+            left: 100%;
+        }
+
+        .vip-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .vip-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: currentColor;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .vip-bronze { border-color: #cd7f32; }
+        .vip-silver { border-color: #c0c0c0; }
+        .vip-gold { border-color: #ffd700; }
+        .vip-diamond { border-color: #b9f2ff; }
+        .vip-ultimate { 
+            border-color: #ff00ff;
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.05), rgba(0, 255, 255, 0.05));
+        }
+
+        .vip-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .vip-bronze .vip-title { color: #cd7f32; }
+        .vip-silver .vip-title { color: #c0c0c0; }
+        .vip-gold .vip-title { color: #ffd700; }
+        .vip-diamond .vip-title { color: #b9f2ff; }
+        .vip-ultimate .vip-title { 
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 2s linear infinite;
+        }
+
+        .vip-duration {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .vip-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .vip-badge {
+            display: inline-block;
+            background: rgba(201, 162, 77, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .vip-features {
+            text-align: left;
+            margin: 2rem 0;
+            list-style: none;
+        }
+
+        .vip-features li {
+            padding: 0.7rem 0;
+            color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .vip-features li:hover {
+            padding-left: 1rem;
+            color: var(--gold);
+        }
+
+        .vip-features li::before {
+            content: '✓ ';
+            color: #4ade80;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .buy-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .buy-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .buy-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.5);
+        }
+
+        .steps {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .step {
+            display: flex;
+            align-items: start;
+            margin-bottom: 2.5rem;
+            gap: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px rgba(201, 162, 77, 0.4);
+        }
+
+        .step-content h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .step-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .rule-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s;
+        }
+
+        .rule-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.2);
+        }
+
+        .rule-card h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .rule-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .discord-widget {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.15), rgba(88, 101, 242, 0.1));
+            border-radius: 20px;
+            margin-top: 2rem;
+            border: 2px solid #1E90FF;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discord-widget::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(88, 101, 242, 0.3), transparent);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .discord-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #5865F2, #1E90FF);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .discord-button:hover {
+            background: linear-gradient(135deg, #4752C4, #1873CC);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.5);
+        }
+
+        .info-box {
+            background: rgba(201, 162, 77, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .info-box strong {
+            color: var(--gold);
+        }
+
+        .warning-box {
+            background: rgba(255, 68, 68, 0.1);
+            border-left: 4px solid #ff4444;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .warning-box strong {
+            color: #ff4444;
+        }
+
+        footer {
+            background: rgba(15, 12, 41, 0.95);
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 2px solid var(--gold);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1410, #0E0F13);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid var(--gold);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: modalSlideIn 0.3s;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            color: var(--orange);
+        }
+
+        .modal h3 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(201, 162, 77, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.5);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .divider span {
+            padding: 0 1rem;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .discord-login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #5865F2;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .discord-login-btn:hover {
+            background: #4752C4;
+            transform: translateY(-2px);
+        }
+
+        .modal-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .modal-switch a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .testimonials {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 4rem 5%;
+            margin: 4rem 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border-left: 3px solid var(--gold);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            color: var(--gold);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .server-info {
+            background: linear-gradient(135deg, rgba(201, 162, 77, 0.1), rgba(224, 122, 63, 0.05));
+            padding: 4rem 5%;
+            border-radius: 20px;
+            margin: 4rem 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .info-item p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .faq-section {
+            margin: 4rem 0;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(201, 162, 77, 0.1);
+        }
+
+        .faq-question h4 {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            padding: 0 1.5rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid, .vip-grid, .coins-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: rgba(10, 10, 15, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 2001;
+            transition: right 0.3s;
+            padding: 2rem;
+            border-left: 2px solid var(--gold);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            margin-top: 3rem;
+        }
+
+        .mobile-menu ul li {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-menu ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu ul li a:hover {
+            color: var(--gold);
+        }
+
+        .promo-banner {
+            background: linear-gradient(90deg, var(--gold), var(--orange), var(--gold));
+            text-align: center;
+            padding: 1rem;
+            font-weight: bold;
+            animation: shimmer 3s linear infinite;
+            background-size: 200% auto;
+        }
+
+        .countdown-section {
+            background: rgba(201, 162, 77, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 3rem 0;
+            border: 2px solid var(--gold);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            min-width: 100px;
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        .jobs-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, rgba(201, 162, 77, 0.05), rgba(224, 122, 63, 0.02));
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .job-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(201, 162, 77, 0.3);
+        }
+
+        .job-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .job-card h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .job-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .gallery-section {
+            padding: 4rem 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, rgba(201, 162, 77, 0.2), rgba(224, 122, 63, 0.2));
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: #fff;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            z-index: 2;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .event-timeline {
+            padding: 4rem 5%;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold), var(--orange));
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            padding-right: 50%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-left: 50%;
+            text-align: left;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.2);
+        }
+
+        .timeline-date {
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        .partners-section {
+            padding: 4rem 5%;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+
+        .partner-logo {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.05);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.2);
+        }
+
+        .live-status {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            min-width: 200px;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-weight: bold;
+            color: #4ade80;
+        }
+
+        .status-info {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .progress-bar-container {
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .newsletter-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, rgba(201, 162, 77, 0.1), rgba(224, 122, 63, 0.05));
+            border-radius: 20px;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(201, 162, 77, 0.3);
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.5);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.5);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(201, 162, 77, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 162, 77, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="promo-banner">
+        🎉 PROMOTION SPÉCIALE : -20% sur tous les VIP jusqu'au 31 Janvier ! 🎉
+    </div>
+
+    <nav>
+        <div class="logo">
+            <img src="img/logo.png" alt="Elyndra RP">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#features">Fonctionnalités</a></li>
+            <li><a href="#histoire">Histoire</a></li>
+            <li><a href="#jobs">Métiers</a></li>
+            <li><a href="#coins">ElyndraCoins</a></li>
+            <li><a href="#vip">Grades VIP</a></li>
+            <li><a href="#achat">Acheter</a></li>
+            <li><a href="#reglement">Règlement</a></li>
+            <li><a href="#discord">Discord</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <button class="login-btn" onclick="openLoginModal()">Connexion</button>
+            <button class="register-btn" onclick="openRegisterModal()">Inscription</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="toggleMobileMenu()">×</button>
+        <ul>
+            <li><a href="#accueil" onclick="toggleMobileMenu()">Accueil</a></li>
+            <li><a href="#features" onclick="toggleMobileMenu()">Fonctionnalités</a></li>
+            <li><a href="#histoire" onclick="toggleMobileMenu()">Histoire</a></li>
+            <li><a href="#jobs" onclick="toggleMobileMenu()">Métiers</a></li>
+            <li><a href="#coins" onclick="toggleMobileMenu()">ElyndraCoins</a></li>
+            <li><a href="#vip" onclick="toggleMobileMenu()">Grades VIP</a></li>
+            <li><a href="#achat" onclick="toggleMobileMenu()">Acheter</a></li>
+            <li><a href="#reglement" onclick="toggleMobileMenu()">Règlement</a></li>
+            <li><a href="#discord" onclick="toggleMobileMenu()">Discord</a></li>
+        </ul>
+        <div class="auth-buttons" style="margin-top: 2rem;">
+            <button class="login-btn" style="width: 100%; margin-bottom: 1rem;" onclick="openLoginModal(); toggleMobileMenu();">Connexion</button>
+            <button class="register-btn" style="width: 100%;" onclick="openRegisterModal(); toggleMobileMenu();">Inscription</button>
+        </div>
+    </div>
+
+    <section class="hero" id="accueil">
+        <img src="img/banner.png" alt="Elyndra RP Banner" class="hero-banner">
+        <div class="hero-content">
+            <h1>Bienvenue sur Elyndra RP</h1>
+            <p>Plongez dans l'expérience ultime de roleplay sur FiveM. Scripts premium, ressources exclusives et une communauté passionnée vous attendent dans la ville d'Elyndra. Qualité professionnelle, sécurité maximale et support réactif garantis.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Joueurs Actifs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Scripts Premium</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support Actif</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#discord" class="cta-button">Rejoindre l'aventure</a>
+                <a href="#vip" class="cta-button cta-button-secondary">Découvrir les VIP</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2>Pourquoi Choisir Elyndra RP ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>Scripts Premium</h3>
+                <p>Profitez de plus de 50 scripts exclusifs développés sur mesure pour une expérience RP immersive et unique.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Anti-Cheat Avancé</h3>
+                <p>Protection maximale contre les tricheurs avec notre système anti-cheat de dernière génération.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Communauté Active</h3>
+                <p>Rejoignez une communauté de plus de 500 joueurs passionnés et respectueux du roleplay sérieux.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Serveur Optimisé</h3>
+                <p>Performances exceptionnelles avec 60+ FPS garantis grâce à notre infrastructure ultra-performante.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎭</div>
+                <h3>RP Immersif</h3>
+                <p>Incarnez votre personnage dans un univers cohérent où chaque action a des conséquences réelles.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Mises à Jour Régulières</h3>
+                <p>Nouveaux contenus, événements exclusifs et améliorations constantes pour une expérience toujours renouvelée.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="testimonials">
+        <h2>Ce Que Disent Nos Joueurs</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Le meilleur serveur RP sur lequel j'ai joué. L'immersion est incroyable et la communauté est vraiment accueillante !"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JD</div>
+                    <div class="author-info">
+                        <h4>Jean Dupont</h4>
+                        <p>Joueur depuis 6 mois</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Des scripts de qualité professionnelle et un staff toujours à l'écoute. Je recommande à 100% !"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">ML</div>
+                    <div class="author-info">
+                        <h4>Marie Lambert</h4>
+                        <p>Joueuse VIP Diamant</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"L'atmosphère RP est exceptionnelle. Chaque session est une nouvelle aventure passionnante !"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">PM</div>
+                    <div class="author-info">
+                        <h4>Pierre Martin</h4>
+                        <p>Joueur depuis 1 an</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="countdown-section">
+        <h2 style="margin-bottom: 1rem;">Prochain Événement</h2>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 1.1rem;">Grande Soirée Casino - Gagnez jusqu'à 1 Million d'ElyndraCoins !</p>
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">05</div>
+                <div class="countdown-label">Jours</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">12</div>
+                <div class="countdown-label">Heures</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">34</div>
+                <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">56</div>
+                <div class="countdown-label">Secondes</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="jobs-section" id="jobs">
+        <h2>Métiers Disponibles</h2>
+        <p style="text-align: center; color: rgba(255, 255, 255, 0.7); margin-bottom: 2rem;">Plus de 30 métiers pour construire votre carrière à Elyndra</p>
+        <div class="jobs-grid">
+            <div class="job-card">
+                <div class="job-icon">👮</div>
+                <h3>Police</h3>
+                <p>Faites respecter la loi et protégez les citoyens d'Elyndra</p>
+            </div>
+            <div class="job-card">
+                <div class="job-icon">🚑</div>
+                <h3>EMS</h3>
+                <p>Sauvez des vies et prodiguez des soins d'urgence</p>
+            </div>
+            <div class="job-card">
+                <div class="job-icon">🔧</div>
+                <h3>Mécano</h3>
+                <p>Réparez et customisez les véhicules</p>
+            </div>
+            <div class="job-card">
+                <div class="job-icon">🏪</div>
+                <h3>Commerçant</h3>
+                <p>Gérez votre propre entreprise et devenez riche</p>
+            </div>
+            <div class="job-card">
+                <div class="job-icon">🌿</div>
+                <h3>Fermier</h3>
+                <p>Cultivez et vendez vos récoltes</p>
+            </div>
+            <div class="job-card">
+                <div class="job-icon">💼</div>
+                <h3>Avocat</h3>
+                <p>Défendez vos clients devant la justice</p>
+            </div>
+            <div class="job-card">
+                <div class="job-icon">📰</div>
+                <h3>Journaliste</h3>
+                <p>Couvrez les événements d'Elyndra</p>
+            </div>
+            <div class="job-card">
+                <div class="job-icon">🍕</div>
+                <h3>Livreur</h3>
+                <p>Livrez repas et colis dans toute la ville</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="gallery-section">
+        <h2>Galerie</h2>
+        <p style="text-align: center; color: rgba(255, 255, 255, 0.7); margin-bottom: 2rem;">Découvrez Elyndra en images</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h4>Centre-ville d'Elyndra</h4>
+                    <p>Le cœur économique de la ville</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h4>Commissariat Central</h4>
+                    <p>QG des forces de l'ordre</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h4>Hôpital Principal</h4>
+                    <p>Soins d'urgence 24/7</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h4>Zone Commerciale</h4>
+                    <p>Boutiques et restaurants</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h4>Marina Luxe</h4>
+                    <p>Quartier des millionnaires</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h4>Zone Industrielle</h4>
+                    <p>Le poumon économique</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="event-timeline">
+        <h2>Événements à Venir</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">25 Janvier 2026</div>
+                    <h4 style="color: var(--gold); margin-bottom: 0.5rem;">Course Illégale Nocturne</h4>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Participez à la plus grande course clandestine de l'année. Prix: 500K$</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">1 Février 2026</div>
+                    <h4 style="color: var(--gold); margin-bottom: 0.5rem;">Gala de Charité</h4>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Soirée élégante au Palais Municipal. Tenue de soirée obligatoire.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">14 Février 2026</div>
+                    <h4 style="color: var(--gold); margin-bottom: 0.5rem;">Saint-Valentin RP</h4>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Événement romantique avec quêtes spéciales et récompenses exclusives.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">1 Mars 2026</div>
+                    <h4 style="color: var(--gold); margin-bottom: 0.5rem;">Guerre des Gangs</h4>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Affrontement massif pour le contrôle des territoires. Alliances et trahisons.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="newsletter-section">
+        <h2>Restez Informé</h2>
+        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 2rem;">Inscrivez-vous à notre newsletter pour ne rien manquer</p>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+            <input type="email" class="newsletter-input" placeholder="Votre adresse email" required>
+            <button type="submit" class="newsletter-btn">S'inscrire</button>
+        </form>
+    </div>
+
+    <section id="histoire">
+        <h2>Histoire Officielle — Ville d'Elyndra</h2>
+        <div class="story-content">
+            <h3>🌍 Origines</h3>
+            <p>La ville d'Elyndra est née sur les ruines d'un ancien territoire industriel oublié, situé sur la côte ouest de San Andreas. Longtemps abandonnée après une crise économique majeure, la zone a été rachetée par un consortium privé soutenu par l'État, avec une ambition claire : rebâtir une ville nouvelle, moderne, mais profondément humaine.</p>
+            <p>Le nom <strong>Elyndra</strong> vient d'un ancien mot signifiant <em>« renaissance après le chaos »</em>.</p>
+
+            <h3>🏗️ Reconstruction & Essor</h3>
+            <p>Infrastructures modernes, réseau hospitalier performant, forces de l'ordre restructurées, quartiers résidentiels sécurisés et zones industrielles dynamiques attirent des citoyens venus de tous horizons. Chacun arrive avec son passé, ses ambitions… et parfois ses secrets.</p>
+
+            <h3>⚖️ Une Ville Sous Tension</h3>
+            <p>Luttes d'influence, économie légale et illégale, choix moraux constants : chaque action individuelle peut influencer l'équilibre global de la ville. Elyndra est un écosystème vivant où vos décisions ont des conséquences réelles.</p>
+
+            <h3>🤝 Philosophie RP</h3>
+            <ul>
+                <li>Chaque personnage a une histoire unique et cohérente</li>
+                <li>Les conséquences RP sont réelles et durables</li>
+                <li>Le sérieux prime sur le troll</li>
+                <li>L'immersion est une priorité absolue</li>
+                <li>Elyndra ne pardonne pas l'incohérence, mais récompense l'investissement</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="server-info">
+        <h2>Informations Serveur</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">🚔</div>
+                <h3>Forces de l'Ordre</h3>
+                <p>Police, Gendarmerie et Services Secrets travaillent ensemble pour maintenir l'ordre dans la ville.</p>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🏥</div>
+                <h3>Services Médicaux</h3>
+                <p>EMS et hôpitaux équipés des dernières technologies pour sauver des vies.</p>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">💼</div>
+                <h3>Économie Dynamique</h3>
+                <p>Plus de 30 métiers légaux et illégaux pour construire votre empire.</p>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🏠</div>
+                <h3>Propriétés</h3>
+                <p>Achetez maisons, appartements et entreprises pour marquer votre territoire.</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="coins">
+        <h2>ElyndraCoins</h2>
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <img src="img/elyndra-coin.png" alt="ElyndraCoins" style="max-width: 150px; animation: float 3s ease-in-out infinite;">
+            <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.7); font-size: 1.1rem;">La monnaie premium d'Elyndra RP</p>
+        </div>
+        <div class="coins-grid">
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/6 ', '_blank')">
+                <div class="coin-amount">500 Coins</div>
+                <div class="coin-price">6€</div>
+                <div class="coin-badge">Starter</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/12 ', '_blank')">
+                <div class="coin-amount">1000 Coins</div>
+                <div class="coin-price">12€</div>
+                <div class="coin-badge">Populaire</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/18 ', '_blank')">
+                <div class="coin-amount">2000 Coins</div>
+                <div class="coin-price">18€</div>
+                <div class="coin-badge">+10% Bonus</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/24 ', '_blank')">
+                <div class="coin-amount">3000 Coins</div>
+                <div class="coin-price">24€</div>
+                <div class="coin-badge">+15% Bonus</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/30 ', '_blank')">
+                <div class="coin-amount">4000 Coins</div>
+                <div class="coin-price">30€</div>
+                <div class="coin-badge">+20% Bonus</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/36 ', '_blank')">
+                <div class="coin-amount">5000 Coins</div>
+                <div class="coin-price">36€</div>
+                <div class="coin-badge">+25% Bonus</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/42 ', '_blank')">
+                <div class="coin-amount">6000 Coins</div>
+                <div class="coin-price">42€</div>
+                <div class="coin-badge">+30% Bonus</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/48 ', '_blank')">
+                <div class="coin-amount">7000 Coins</div>
+                <div class="coin-price">48€</div>
+                <div class="coin-badge">+35% Bonus</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/54 ', '_blank')">
+                <div class="coin-amount">8000 Coins</div>
+                <div class="coin-price">54€</div>
+                <div class="coin-badge">+40% Bonus</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/60 ', '_blank')">
+                <div class="coin-amount">9000 Coins</div>
+                <div class="coin-price">60€</div>
+                <div class="coin-badge">+45% Bonus</div>
+            </div>
+            <div class="coin-card" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/66 ', '_blank')">
+                <div class="coin-amount">10000 Coins</div>
+                <div class="coin-price">66€</div>
+                <div class="coin-badge">+50% Bonus</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vip">
+        <h2>Grades VIP Premium</h2>
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <img src="img/vip.png" alt="VIP" style="max-width: 200px; filter: drop-shadow(0 0 20px rgba(201, 162, 77, 0.5));">
+            <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.7); font-size: 1.1rem;">Devenez VIP et profitez d'avantages exclusifs</p>
+        </div>
+        <div class="vip-grid">
+            <div class="vip-card vip-bronze">
+                <div class="vip-title">VIP Bronze</div>
+                <div class="vip-duration">1 Mois</div>
+                <div class="vip-badge">Entrée de gamme</div>
+                <div class="vip-price">9.99€</div>
+                <ul class="vip-features">
+                    <li>Tag VIP Bronze exclusif</li>
+                    <li>Accès prioritaire au serveur</li>
+                    <li>+10% de salaire</li>
+                    <li>Salon vocal privé</li>
+                    <li>Commandes cosmétiques basiques</li>
+                </ul>
+                <button class="buy-button" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/9.99 ', '_blank')">Acheter</button>
+            </div>
+
+            <div class="vip-card vip-silver">
+                <div class="vip-title">VIP Argent</div>
+                <div class="vip-duration">2 Mois</div>
+                <div class="vip-badge">Populaire</div>
+                <div class="vip-price">17.99€</div>
+                <ul class="vip-features">
+                    <li>Tous les avantages Bronze</li>
+                    <li>+20% de salaire</li>
+                    <li>Commandes VIP avancées</li>
+                    <li>Véhicule exclusif</li>
+                    <li>Support prioritaire</li>
+                    <li>Badge argenté in-game</li>
+                </ul>
+                <button class="buy-button" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/17.99 ', '_blank')">Acheter</button>
+            </div>
+
+            <div class="vip-card vip-gold">
+                <div class="vip-title">VIP Or</div>
+                <div class="vip-duration">3 Mois</div>
+                <div class="vip-badge">Meilleur rapport qualité/prix</div>
+                <div class="vip-price">24.99€</div>
+                <ul class="vip-features">
+                    <li>Tous les avantages Argent</li>
+                    <li>+30% de salaire</li>
+                    <li>2 véhicules exclusifs</li>
+                    <li>Maison personnalisée</li>
+                    <li>Badge doré in-game</li>
+                    <li>Commandes cosmétiques avancées</li>
+                    <li>Accès aux événements VIP</li>
+                </ul>
+                <button class="buy-button" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/24.99 ', '_blank')">Acheter</button>
+            </div>
+
+            <div class="vip-card vip-diamond">
+                <div class="vip-title">VIP Diamant</div>
+                <div class="vip-duration">1 An</div>
+                <div class="vip-badge">Premium</div>
+                <div class="vip-price">89.99€</div>
+                <ul class="vip-features">
+                    <li>Tous les avantages Or</li>
+                    <li>+50% de salaire</li>
+                    <li>Pack véhicules premium</li>
+                    <li>Propriété de luxe</li>
+                    <li>Armes personnalisées</li>
+                    <li>Badge diamant animé</li>
+                    <li>Support VIP dédié</li>
+                    <li>Accès bêta aux nouveautés</li>
+                </ul>
+                <button class="buy-button" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/89.99 ', '_blank')">Acheter</button>
+            </div>
+
+            <div class="vip-card vip-ultimate">
+                <div class="vip-title">VIP Ultime</div>
+                <div class="vip-duration">À Vie</div>
+                <div class="vip-badge">Exclusif</div>
+                <div class="vip-price">199.99€</div>
+                <ul class="vip-features">
+                    <li>Tous les avantages Diamant</li>
+                    <li>+75% de salaire permanent</li>
+                    <li>Collection complète véhicules</li>
+                    <li>Penthouse de luxe</li>
+                    <li>Personnalisation totale</li>
+                    <li>Badge arc-en-ciel animé</li>
+                    <li>Accès bêta aux nouveautés</li>
+                    <li>Mention dans les crédits</li>
+                    <li>Influence sur les mises à jour</li>
+                </ul>
+                <button class="buy-button" onclick="window.open('https://paypal.me/VOTRE_LIEN_PAYPAL/199.99 ', '_blank')">Acheter</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="achat">
+        <h2>Comment Acheter</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Rejoignez le Discord</h3>
+                    <p>Connectez-vous au serveur Discord officiel d'Elyndra RP pour faire partie de la communauté</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Cliquez sur le produit souhaité</h3>
+                    <p>Sélectionnez les ElyndraCoins ou le grade VIP que vous désirez directement sur cette page</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Effectuez le paiement PayPal</h3>
+                    <p>Vous serez automatiquement redirigé vers PayPal pour effectuer le paiement en toute sécurité</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Envoyez la preuve de paiement</h3>
+                    <p>Prenez une capture d'écran de votre confirmation PayPal et envoyez-la au rôle <strong style="color: var(--gold);">👑〡Fondatrice / Fondateur</strong> sur Discord avec votre pseudo Discord</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Réception rapide</h3>
+                    <p>Une fois la preuve vérifiée, votre VIP ou vos ElyndraCoins vous seront attribués sous 24h maximum</p>
+                </div>
+            </div>
+        </div>
+        <div class="info-box">
+            <strong>⚠️ Important :</strong> N'oubliez pas d'envoyer votre preuve de paiement au rôle <strong>👑〡Fondatrice / Fondateur</strong> sur Discord avec votre pseudo pour recevoir votre achat. Sans preuve, votre commande ne pourra pas être traitée.
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Questions Fréquentes</h2>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h4>Les ElyndraCoins sont-ils remboursables ?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Les achats d'ElyndraCoins et de grades VIP sont définitifs et non remboursables. Assurez-vous de votre choix avant d'effectuer un achat.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h4>Puis-je transférer mon VIP sur un autre compte ?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Non, les grades VIP sont liés à votre compte Discord et ne peuvent pas être transférés. En cas de bannissement, votre VIP sera perdu.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h4>Quels sont les moyens de paiement acceptés ?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Nous acceptons uniquement les paiements via PayPal pour garantir la sécurité des transactions. Les paiements par carte bancaire sont traités via PayPal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reglement">
+        <h2>Règlement Officiel</h2>
+        <div class="rules-grid">
+            <div class="rule-card">
+                <h3>📋 Principes Généraux</h3>
+                <p>Serveur RolePlay sérieux basé sur le respect, la cohérence et l'immersion totale. Le réalisme prime sur la performance.</p>
+            </div>
+            <div class="rule-card">
+                <h3>🚫 Interdictions Strictes</h3>
+                <p>PowerGaming, MetaGaming, FreeKill, Revenge Kill, No Pain RP et NLR strictement interdits sous peine de sanction immédiate.</p>
+            </div>
+            <div class="rule-card">
+                <h3>⚖️ Sanctions</h3>
+                <p>Les sanctions peuvent aller de l'avertissement au bannissement définitif selon la gravité des faits.</p>
+            </div>
+            <div class="rule-card">
+                <h3>✅ Acceptation</h3>
+                <p>En rejoignant Elyndra RP, vous acceptez l'intégralité du règlement et vous engagez à le respecter.</p>
+            </div>
+            <div class="rule-card">
+                <h3>🎭 Qualité RP</h3>
+                <p>Un personnage cohérent avec un background solide est obligatoire. Les actions doivent avoir du sens dans l'univers RP.</p>
+            </div>
+            <div class="rule-card">
+                <h3>💬 Communication</h3>
+                <p>Respectez les autres joueurs en vocal et en chat. Les insultes HRP et le toxicité ne sont pas tolérés.</p>
+            </div>
+        </div>
+        <div class="warning-box">
+            <strong>⚠️ Attention :</strong> Le non-respect du règlement peut entraîner un bannissement définitif sans remboursement de vos achats VIP ou ElyndraCoins.
+        </div>
+    </section>
+
+    <section id="discord">
+        <h2>Rejoignez Notre Communauté</h2>
+        <div class="discord-widget">
+            <h3 style="font-size: 2rem; margin-bottom: 1rem; position: relative; z-index: 1;">Discord Officiel Elyndra RP</h3>
+            <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem; position: relative; z-index: 1;">Rejoignez des centaines de joueurs passionnés, participez aux événements exclusifs et restez informé des dernières nouveautés !</p>
+<a href="https://discord.gg/ELYNDRA " target="_blank" class="discord-button">
+👉 Rejoindre le Discord
+</a>
+    </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://discord.gg/ELYNDRA " target="_blank" class="social-link" title="Discord">🎮</a>
+                <a href="#" class="social-link" title="Twitter">🐦</a>
+                <a href="#" class="social-link" title="Instagram">📷</a>
+                <a href="#" class="social-link" title="YouTube">📺</a>
+                <a href="#" class="social-link" title="TikTok">🎵</a>
+            </div>
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">© 2026 Elyndra RP — Tous droits réservés</p>
+            <div class="footer-links">
+                <a href="#reglement">Règlement</a>
+                <a href="#achat">Conditions de Vente</a>
+                <a href="#discord">Support</a>
+                <a href="#">Politique de Confidentialité</a>
+                <a href="#">CGU</a>
+                <a href="#">Mentions Légales</a>
+            </div>
+            <p style="color: rgba(255,255,255,0.6); margin-top: 2rem;">Serveur FiveM Premium • RolePlay Sérieux • Communauté Active</p>
+            <p style="color: rgba(255,255,255,0.4); margin-top: 1rem; font-size: 0.9rem;">Elyndra RP n'est pas affilié à Rockstar Games ou Take-Two Interactive</p>
+        </div>
+    </footer>
+
+<!-- Live Server Status -->
+<div class="live-status">
+    <div class="status-header">
+        <div class="status-dot"></div>
+        <span class="status-text">Serveur En Ligne</span>
+    </div>
+    <div class="status-info">
+        <strong style="color: var(--gold);" id="playerCount">0</strong> / <span id="maxPlayers">100</span> joueurs
+    </div>
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar" style="width: 50%;"></div>
+    </div>
+    <button class="cta-button" style="width: 100%; margin-top: 1rem; padding: 0.7rem; font-size: 0.9rem;" onclick="alert('83.150.218.137:30012')">
+        Rejoindre
+    </button>
+</div>
+
+<!-- Script de mise à jour -->
+<script>
+async function updateRealServerStatus() {
+    try {
+        const res = await fetch('https://tonpseudo.github.io/elyndra-rp/status.json'); // ← mets ton vrai lien
+        const data = await res.json();
+
+        const players = data.players;
+        const maxPlayers = data.maxPlayers;
+
+        document.getElementById('playerCount').textContent = players;
+        document.getElementById('maxPlayers').textContent = maxPlayers;
+        document.getElementById('progressBar').style.width = `${(players / maxPlayers) * 100}%`;
+    } catch (err) {
+        console.warn("❌ Impossible de récupérer les données du serveur.");
+    }
+}
+
+// Mise à jour toutes les 10 secondes
+updateRealServerStatus();
+setInterval(updateRealServerStatus, 10000);
+</script>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+    <!-- Modal Connexion -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLoginModal()">×</button>
+            <h3>Connexion</h3>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="submit-btn">Se connecter</button>
+            </form>
+            <div class="divider">
+                <span>OU</span>
+            </div>
+            <div class="social-login">
+                <button class="discord-login-btn" onclick="loginWithDiscord()">
+                    <span>🎮</span>
+                    Se connecter avec Discord
+                </button>
+            </div>
+            <div class="modal-switch">
+                Pas encore de compte ? <a onclick="switchToRegister()">Inscrivez-vous</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Inscription -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRegisterModal()">×</button>
+            <h3>Inscription</h3>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerUsername">Pseudo</label>
+                    <input type="text" id="registerUsername" placeholder="VotrePseudo" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="submit-btn">Créer mon compte</button>
+            </form>
+            <div class="divider">
+                <span>OU</span>
+            </div>
+            <div class="social-login">
+                <button class="discord-login-btn" onclick="registerWithDiscord()">
+                    <span>🎮</span>
+                    S'inscrire avec Discord
+                </button>
+            </div>
+            <div class="modal-switch">
+                Déjà un compte ? <a onclick="switchToLogin()">Connectez-vous</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Gestion des modals
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+
+        function switchToRegister() {
+            closeLoginModal();
+            openRegisterModal();
+        }
+
+        function switchToLogin() {
+            closeRegisterModal();
+            openLoginModal();
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Fermer modal en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            if (event.target == loginModal) {
+                closeLoginModal();
+            }
+            if (event.target == registerModal) {
+                closeRegisterModal();
+            }
+        }
+
+        // Gestion connexion
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulation de connexion
+            alert(`Connexion en cours pour ${email}...\n\nNote: Cette fonctionnalité sera bientôt disponible !`);
+            closeLoginModal();
+        }
+
+        // Gestion inscription
+        function handleRegister(event) {
+            event.preventDefault();
+            const username = document.getElementById('registerUsername').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Les mots de passe ne correspondent pas !');
+                return;
+            }
+            
+            // Simulation d'inscription
+            alert(`Inscription réussie pour ${username} !\n\nNote: Cette fonctionnalité sera bientôt disponible !`);
+            closeRegisterModal();
+        }
+
+        // Connexion Discord
+        function loginWithDiscord() {
+            alert('Connexion avec Discord en cours...\n\nVous allez être redirigé vers Discord pour autoriser l\'application.\n\nNote: Cette fonctionnalité sera bientôt disponible !');
+        }
+
+        // Inscription Discord
+        function registerWithDiscord() {
+            alert('Inscription avec Discord en cours...\n\nVous allez être redirigé vers Discord pour autoriser l\'application.\n\nNote: Cette fonctionnalité sera bientôt disponible !');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+
+        // Newsletter
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert(`Merci de votre inscription à la newsletter avec l'email: ${email}\n\nVous recevrez bientôt nos actualités !`);
+            event.target.reset();
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            const eventDate = new Date('2026-01-25T20:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (document.getElementById('days')) {
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Back to Top Button
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Simulate Live Server Status Updates
+        function updateServerStatus() {
+            const players = Math.floor(Math.random() * 100) + 80;
+            const maxPlayers = 256;
+            const percentage = (players / maxPlayers) * 100;
+            
+            const statusInfo = document.querySelector('.status-info strong');
+            const progressBar = document.querySelector('.progress-bar');
+            
+            if (statusInfo) {
+                statusInfo.textContent = players;
+            }
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+            }
+        }
+
+        setInterval(updateServerStatus, 30000);
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .vip-card, .coin-card, .testimonial-card, .job-card, .gallery-item, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h4>Comment rejoindre le serveur Elyndra RP ?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Pour rejoindre Elyndra RP, vous devez d'abord rejoindre notre Discord officiel, lire le règlement, puis faire une demande de whitelist dans le salon approprié. Notre équipe examinera votre candidature sous 48h.</p>
+            </div>
+        </div>
+        <div class="faq-item">
